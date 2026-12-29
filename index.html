@@ -106,7 +106,7 @@ h1:focus{outline:none}
 #s-iletisim h1 b{font-weight:inherit;display:block}
 .form{display:grid;max-width:34rem}
 .form label{font-weight:600;margin-bottom:8px}
-.form input:not(.trap),.form textarea{font:inherit;color:var(--text);background:#111110;border:1px solid #6B6B67;border-radius:0;padding:12px 14px;margin-bottom:22px;width:100%}
+.form input:not(.trap):not([type=hidden]),.form textarea{font:inherit;color:var(--text);background:#111110;border:1px solid #6B6B67;border-radius:0;padding:12px 14px;margin-bottom:22px;width:100%}
 .form textarea{resize:vertical;min-height:9em}
 .form input:focus,.form textarea:focus{outline:2px solid var(--mark);outline-offset:0;border-color:var(--mark)}
 .form button{justify-self:start;font:600 1.05rem/1 var(--body);background:var(--mark);color:#000;border:0;padding:16px 30px;cursor:pointer}
@@ -244,7 +244,8 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
   <!-- İLETİŞİM -->
   <section class="page" id="s-iletisim" hidden>
     <h1 tabindex="-1"><span data-l="tr">Bana mail gönder. <b>Tanışalım!</b></span><span data-l="en">Send me an email. <b>Let’s meet!</b></span></h1>
-    <form class="form" action="https://formsubmit.co/muratkayikco@gmail.com" method="post">
+    <form class="form" action="https://api.web3forms.com/submit" method="post">
+      <input type="hidden" name="access_key" value="fa22b11f-ce28-4664-86bd-e0fe334f20c5">
       <label for="f-ad"><span data-l="tr">Ad Soyad</span><span data-l="en">Full name</span></label>
       <input id="f-ad" name="name" type="text" autocomplete="name" maxlength="100" required>
       <label for="f-mail"><span data-l="tr">Mail adresi</span><span data-l="en">Email address</span></label>
@@ -252,13 +253,13 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
       <label for="f-mesaj"><span data-l="tr">Mesaj</span><span data-l="en">Message</span></label>
       <textarea id="f-mesaj" name="message" rows="6" maxlength="5000" required></textarea>
       <!-- Botlar için tuzak alan, ziyaretçi görmez -->
-      <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="trap" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit"><span data-l="tr">Gönder</span><span data-l="en">Send</span></button>
-      <p class="note"><span data-l="tr">Mesajın FormSubmit servisi üzerinden e‑posta kutuma ulaşır.</span><span data-l="en">Your message reaches my inbox through the FormSubmit service.</span></p>
+      <p class="note"><span data-l="tr">Mesajın Web3Forms servisi üzerinden e‑posta kutuma ulaşır.</span><span data-l="en">Your message reaches my inbox through the Web3Forms service.</span></p>
     </form>
     <div class="result" role="status">
       <p data-s="busy" hidden><span data-l="tr">Gönderiliyor…</span><span data-l="en">Sending…</span></p>
-      <p data-s="ok" hidden><span data-l="tr">Mesajın gönderildi, teşekkürler! En kısa sürede dönerim.</span><span data-l="en">Your message was sent, thank you! I’ll get back to you soon.</span></p>
+      <p data-s="ok" hidden><span data-l="tr">Mesajın iletildi. Harika! Seninle tanışmak için sabırsızlanıyorum! 🙂</span><span data-l="en">Your message is on its way. Great! I can’t wait to meet you! 🙂</span></p>
       <p data-s="err" hidden><span data-l="tr">Mesaj gönderilemedi, yazdıkların duruyor. Tekrar dene ya da</span><span data-l="en">The message wasn’t sent, but your text is still here. Try again or</span> <a href="mailto:muratkayikco@gmail.com"><span data-l="tr">kendi mail uygulamanla gönder</span><span data-l="en">send it from your own email app</span></a>.</p>
     </div>
   </section>
@@ -401,9 +402,9 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
     document.querySelector('.result a').href='mailto:muratkayikco@gmail.com?subject='+encodeURIComponent('muratkayik.com: '+ad)+'&body='+encodeURIComponent(msg);
     send.disabled=true;state('busy');
     var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},20000);
-    fetch(form.action.replace('.co/','.co/ajax/'),{method:'POST',signal:stop.signal,
+    fetch(form.action,{method:'POST',signal:stop.signal,
       headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({name:ad,email:mail,message:msg,_replyto:mail,_subject:'muratkayik.com: '+ad,_template:'table',_honey:f._honey.value})})
+      body:JSON.stringify({access_key:f.access_key.value,name:ad,email:mail,message:msg,replyto:mail,subject:'muratkayik.com: '+ad,from_name:'muratkayik.com',botcheck:f.botcheck.value})})
     .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status)})})
     .then(function(){form.reset();state('ok')})
     .catch(function(err){console.warn('Form:',err.message);state('err')})
