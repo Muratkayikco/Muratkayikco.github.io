@@ -98,7 +98,14 @@ h1:focus{outline:none}
 .ctl svg{width:20px;height:20px}
 .hint{text-align:center;font-size:.98rem;margin:10px 0 0!important}
 .open-desc .hint{display:none}
-.desc{max-width:44rem;margin:24px auto 0;border-top:2px solid var(--mark);padding-top:18px}
+.desc{max-width:60rem;margin:28px auto 0;background:#171716;border-radius:32px;padding:clamp(24px,3.4vw,44px);scroll-margin:100px 0 84px}
+.desc h3{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.2 var(--display);letter-spacing:-.015em;margin:0 0 16px}
+.desc p{max-width:46rem}
+.desc p:last-child{margin-bottom:0}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#262624;color:var(--soft);font-size:.95rem;text-align:center;text-decoration:none}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo:not(.empty)>span{visibility:hidden}
 .desc[hidden],.desc article[hidden]{display:none}
 
 /* İletişim formu */
@@ -106,7 +113,7 @@ h1:focus{outline:none}
 #s-iletisim h1 b{font-weight:inherit;display:block}
 .form{display:grid;max-width:34rem}
 .form label{font-weight:600;margin-bottom:8px}
-.form input:not(.trap):not([type=hidden]),.form textarea{font:inherit;color:var(--text);background:#111110;border:1px solid #6B6B67;border-radius:0;padding:12px 14px;margin-bottom:22px;width:100%}
+.form input:not(.trap):not([type=hidden]),.form textarea{font:inherit;color:var(--text);background:#111110;border:1px solid #6B6B67;border-radius:14px;padding:12px 16px;margin-bottom:22px;width:100%}
 .form textarea{resize:vertical;min-height:9em}
 .form input:focus,.form textarea:focus{outline:2px solid var(--mark);outline-offset:0;border-color:var(--mark)}
 .form button{justify-self:start;font:600 1.05rem/1 var(--body);background:var(--mark);color:#000;border:0;padding:16px 30px;cursor:pointer}
@@ -115,7 +122,35 @@ h1:focus{outline:none}
 .form .note{font-size:.95rem;color:var(--soft);margin:16px 0 0}
 .trap{position:absolute;left:-9999px;width:1px;height:1px}
 .result{scroll-margin-bottom:90px}
-.result p{margin:20px 0 0;max-width:34rem;border-left:4px solid var(--mark);padding-left:14px}
+.result p{margin:20px 0 0;max-width:34rem;background:#171716;border-radius:20px;padding:16px 20px}
+
+/* Sertifikalar ve ehliyetler */
+#s-sertifikalar{max-width:none}
+#s-sertifikalar h1{font-size:clamp(2.1rem,4vw,3.4rem)}
+.certs,.lic ul{list-style:none;margin:0;padding:0;display:grid}
+.certs{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 48px;margin-top:16px}
+.certs li{border-top:1px solid #6B6B67;padding:24px 0 36px}
+.certs h2{font:650 1.45rem/1.28 var(--display);letter-spacing:-.01em;margin:0 0 12px;text-wrap:pretty}
+.certs p{margin:0 0 8px}
+.certs .role{color:var(--text);font-weight:600}
+.view{display:inline-block;margin-top:10px;padding:12px 18px;background:var(--mark);color:#000;font-weight:600;text-decoration:none}
+.view:hover{background:#fff}
+.lic{background:#fff;color:#000;margin:24px 0 0;padding:clamp(36px,4vw,56px) clamp(24px,3.4vw,52px);border-radius:36px}
+.lic h2{font:750 clamp(1.9rem,3.6vw,2.8rem)/1.1 var(--display);letter-spacing:-.02em;text-align:center;margin:0 0 40px}
+.lic ul{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:28px}
+.lic h3{font:700 clamp(1.3rem,1.75vw,2rem)/1.15 var(--display);letter-spacing:-.02em;margin:0 0 8px}
+.lic .view:hover{background:#000;color:#fff}
+.lic :focus-visible{outline-color:#000}
+@media(max-width:1180px){.lic ul{grid-template-columns:repeat(2,minmax(0,1fr))}.lic h3{font-size:1.6rem}}
+@media(max-width:600px){.photos{grid-template-columns:1fr}}
+@media(max-width:480px){.lic ul{grid-template-columns:1fr;gap:24px}}
+
+/* Yuvarlak, yumuşak tuşlar */
+.view,.cv,.menu,.form button,.ctl button{border-radius:999px;transition:background-color .2s,color .2s,border-color .2s}
+.view,.form button{padding-inline:26px;white-space:nowrap}
+.lic .view{padding-inline:20px;font-size:1rem}
+.card{border-radius:24px}
+.lang button{border-radius:999px}
 
 /* Alt panel: her sayfada sabit */
 footer{grid-area:foot;position:sticky;bottom:0;z-index:5;min-height:var(--foot);background:var(--bg);border-top:1px solid var(--line);
@@ -144,7 +179,7 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
   .open .side{visibility:visible;transform:none}
   footer{padding-inline:20px;gap:0 20px;font-size:.95rem}
 }
-@media(prefers-reduced-motion:reduce){.side,.sub{transition:none}}
+@media(prefers-reduced-motion:reduce){.side,.sub,.view,.cv,.menu,.form button,.ctl button{transition:none}}
 </style>
 </head>
 <body>
@@ -169,7 +204,7 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
         <li><a href="#isler/drone"><span data-l="tr">Drone ve Çekim İşleri</span><span data-l="en">Drone and Filming</span></a></li>
       </ul></div>
     </li>
-    <li><a href="#sertifikalar"><span data-l="tr">Sertifikalar ve Belgeler</span><span data-l="en">Certificates and Documents</span></a></li>
+    <li><a href="#sertifikalar"><span data-l="tr">Sertifikalar, Eğitimler ve Projeler</span><span data-l="en">Certificates, Training and Projects</span></a></li>
     <li><a href="#iletisim"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a></li>
   </ul>
   </nav>
@@ -186,7 +221,7 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
     <ul class="index">
       <li><a href="#isler"><b><span data-l="tr">Yaptığım İşler</span><span data-l="en">My Work</span></b><span class="d"><span data-l="tr">Raporlama, yapay zekâ ile içerik üretimi, drone ve çekim</span><span data-l="en">Reporting, AI content creation, drone and filming</span></span></a></li>
       <li><a href="#hakkimda"><b><span data-l="tr">Hakkımda</span><span data-l="en">About</span></b><span class="d"><span data-l="tr">Kimim ve ne yapıyorum</span><span data-l="en">Who I am and what I do</span></span></a></li>
-      <li><a href="#sertifikalar"><b><span data-l="tr">Sertifikalar ve Belgeler</span><span data-l="en">Certificates and Documents</span></b><span class="d"><span data-l="tr">Aldığım eğitimler ve belgeleri</span><span data-l="en">My training and the documents behind it</span></span></a></li>
+      <li><a href="#sertifikalar"><b><span data-l="tr">Sertifikalar, Eğitimler ve Projeler</span><span data-l="en">Certificates, Training and Projects</span></b><span class="d"><span data-l="tr">Aldığım eğitimler, belgelerim ve projelerim</span><span data-l="en">My training, certificates and projects</span></span></a></li>
       <li><a href="#iletisim"><b><span data-l="tr">İletişim</span><span data-l="en">Contact</span></b><span class="d"><span data-l="tr">Bana nasıl ulaşırsın</span><span data-l="en">How to reach me</span></span></a></li>
     </ul>
   </section>
@@ -218,13 +253,34 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
     <div class="desc" id="aciklama" hidden>
       <!-- Raporlama ve Analiz açıklaması -->
       <article data-id="raporlama">
-        <p data-l="tr">Bu bölümün açıklaması yakında eklenecek.</p>
-        <p data-l="en">A description will be added here soon.</p>
+        <h3><span data-l="tr">Dağınık veriden anlaşılır rapora</span><span data-l="en">From scattered data to clear reports</span></h3>
+        <p data-l="tr">Farklı kaynaklardaki veriyi bir araya getirip düzenliyor, ekiplerin karar alırken kullanabileceği raporlara dönüştürüyorum. Veriyi kaynağından almaktan Power BI panelini hazırlamaya kadar sürecin her adımında çalıştım.</p>
+        <p data-l="tr">MLP Care’de 40’tan fazla hastanenin verisiyle çalıştım; operasyon, finans, kalite ve misafir deneyimi dahil 15’ten fazla iş birimine rapor hazırladım. Koç Üniversitesi’nde ise elle hazırlanan raporları Power BI’a taşıdım.</p>
+        <p data-l="tr"><b>Kullandığım araçlar:</b> Power BI, SQL Server, SSIS, SSAS Tabular ve SSRS</p>
+        <p data-l="en">I bring data from different sources together, clean it up and turn it into reports that teams can use when making decisions. I’ve worked on every step, from pulling the data at its source to building the Power BI dashboard.</p>
+        <p data-l="en">At MLP Care I worked with data from more than 40 hospitals and prepared reports for over 15 business units, including operations, finance, quality and guest experience. At Koç University I moved manually prepared reports to Power BI.</p>
+        <p data-l="en"><b>Tools I use:</b> Power BI, SQL Server, SSIS, SSAS Tabular and SSRS</p>
+        <!-- Fotoğraflar: depoya raporlama-1.jpg, raporlama-2.jpg, raporlama-3.jpg adıyla yükle -->
+        <div class="photos">
+          <a class="photo" href="raporlama-1.jpg" target="_blank" rel="noopener"><img src="raporlama-1.jpg" alt="Raporlama örneği 1 / Reporting example 1" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+          <a class="photo" href="raporlama-2.jpg" target="_blank" rel="noopener"><img src="raporlama-2.jpg" alt="Raporlama örneği 2 / Reporting example 2" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+          <a class="photo" href="raporlama-3.jpg" target="_blank" rel="noopener"><img src="raporlama-3.jpg" alt="Raporlama örneği 3 / Reporting example 3" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+        </div>
       </article>
       <!-- Yapay Zekâ ile İçerik Üretimi açıklaması -->
       <article data-id="yapay-zeka">
-        <p data-l="tr">Bu bölümün açıklaması yakında eklenecek.</p>
-        <p data-l="en">A description will be added here soon.</p>
+        <h3><span data-l="tr">Tarihi yapay zekâ ile anlatıyorum</span><span data-l="en">Telling history with AI</span></h3>
+        <p data-l="tr">Yapay zekâ ile içerik üretmek bugünlerde herkesin aklına gelmiş olabilir. Ben bunu ilk olarak Haziran 2026’da hayata geçirdim ve düzenlediğim görsellerle tarihî anlatımlar yapmaya başladım.</p>
+        <p data-l="tr">Ardından bir YouTube kanalı ve Instagram hesabı açtım. Tarih konseptli bu sayfada hikâye anlatımlı içerikler üretmeye devam ediyorum.</p>
+        <p data-l="en">Creating content with AI has probably crossed everyone’s mind these days. I first put the idea into practice in June 2026, when I started telling stories from history with images I edited.</p>
+        <p data-l="en">I then opened a YouTube channel and an Instagram account, and I keep producing story-driven, history-themed content there.</p>
+        <a class="view" href="https://www.instagram.com/stsmotion/" target="_blank" rel="noopener"><span data-l="tr">Instagram’da gör</span><span data-l="en">See it on Instagram</span></a>
+        <!-- Fotoğraflar: depoya yapay-zeka-1.jpg, yapay-zeka-2.jpg, yapay-zeka-3.jpg adıyla yükle -->
+        <div class="photos">
+          <a class="photo" href="yapay-zeka-1.jpg" target="_blank" rel="noopener"><img src="yapay-zeka-1.jpg" alt="Yapay zekâ içerik örneği 1 / AI content example 1" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+          <a class="photo" href="yapay-zeka-2.jpg" target="_blank" rel="noopener"><img src="yapay-zeka-2.jpg" alt="Yapay zekâ içerik örneği 2 / AI content example 2" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+          <a class="photo" href="yapay-zeka-3.jpg" target="_blank" rel="noopener"><img src="yapay-zeka-3.jpg" alt="Yapay zekâ içerik örneği 3 / AI content example 3" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+        </div>
       </article>
       <!-- Drone ve Çekim İşleri açıklaması -->
       <article data-id="drone">
@@ -236,9 +292,44 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
 
   <!-- SERTİFİKALAR VE BELGELER -->
   <section class="page" id="s-sertifikalar" hidden>
-    <h1 tabindex="-1"><span data-l="tr">Sertifikalar ve Belgeler</span><span data-l="en">Certificates and Documents</span></h1>
-    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
-    <p data-l="en">This page is being prepared.</p>
+    <h1 tabindex="-1"><span data-l="tr">Sertifikalar, Eğitimler ve Projeler</span><span data-l="en">Certificates, Training and Projects</span></h1>
+    <ul class="certs">
+      <li>
+        <h2><span data-l="tr">Moral Machine Turkish Adaptation (2021)</span><span data-l="en">Moral Machine Turkish Adaptation (2021)</span></h2>
+        <p class="role"><span data-l="tr">Ortak oluşturucu, İstanbul</span><span data-l="en">Co-creator, Istanbul</span></p>
+        <p><span data-l="tr">MIT projesi olan Moral Machine’in Türkiye uyarlaması ve New York Teknoloji Enstitüsü tarafından düzenlenen SpeedTech Konferansı’nda mezuniyet projesinin sunumu.</span><span data-l="en">The Turkish adaptation of MIT’s Moral Machine project, presented as my graduation project at the SpeedTech Conference organized by New York Institute of Technology.</span></p>
+        <a class="view" href="https://www.istinye.edu.tr/en/iisbf/bolumler/yonetim-bilisim-sistemleri/news/our-mis-students-made-presentations-speedtech" target="_blank" rel="noopener"><span data-l="tr">İçeriği görüntüle</span><span data-l="en">View content</span></a>
+      </li>
+      <li>
+        <h2><span data-l="tr">Uygulamalı Microsoft Power BI, Bilgi Teknolojileri ve İletişim Kurumu - BTK - ICT (Temmuz 2026)</span><span data-l="en">Applied Microsoft Power BI, Information and Communication Technologies Authority - BTK - ICT (July 2026)</span></h2>
+        <a class="view" href="sertifika-power-bi.pdf" target="_blank" rel="noopener" aria-label="Görüntüle / View: Uygulamalı Microsoft Power BI, Bilgi Teknolojileri ve İletişim Kurumu - BTK - ICT (Temmuz 2026)"><span data-l="tr">Sertifikayı görüntüle</span><span data-l="en">View certificate</span></a>
+      </li>
+      <li>
+        <h2><span data-l="tr">Python ile Veri Analizi (2025), Katılımcı, İstanbul</span><span data-l="en">Data Analysis with Python (2025), Participant, Istanbul</span></h2>
+        <p><span data-l="tr">Doç. Dr. Yalçın Özkan - İstinye Üniversitesi</span><span data-l="en">Assoc. Prof. Yalçın Özkan - İstinye University</span></p>
+      </li>
+      <li>
+        <h2><span data-l="tr">Advanced Storytelling with Data Visualizations (2023), Katılımcı, İstanbul</span><span data-l="en">Advanced Storytelling with Data Visualizations (2023), Participant, Istanbul</span></h2>
+        <p><span data-l="tr">Veri görselleştirme eğitim katılım sertifikası (OraTT)</span><span data-l="en">Certificate of participation in data visualization training (OraTT)</span></p>
+      </li>
+      <li>
+        <h2><span data-l="tr">Sıfırdan İleri Seviye Python Programlama, Bilgi Teknolojileri ve İletişim Kurumu - BTK - ICT (Haziran 2023)</span><span data-l="en">Python Programming from Scratch to Advanced, Information and Communication Technologies Authority - BTK - ICT (June 2023)</span></h2>
+        <a class="view" href="sertifika-python.pdf" target="_blank" rel="noopener" aria-label="Görüntüle / View: Sıfırdan İleri Seviye Python Programlama, Bilgi Teknolojileri ve İletişim Kurumu - BTK - ICT (Haziran 2023)"><span data-l="tr">Sertifikayı görüntüle</span><span data-l="en">View certificate</span></a>
+      </li>
+      <li>
+        <h2><span data-l="tr">British Side, Upper Intermediate Certificate (Temmuz 2026)</span><span data-l="en">British Side, Upper Intermediate Certificate (July 2026)</span></h2>
+        <a class="view" href="sertifika-british-side.pdf" target="_blank" rel="noopener" aria-label="Görüntüle / View: British Side, Upper Intermediate Certificate (Temmuz 2026)"><span data-l="tr">Sertifikayı görüntüle</span><span data-l="en">View certificate</span></a>
+      </li>
+    </ul>
+    <div class="lic">
+      <h2><span data-l="tr">EHLİYETLER</span><span data-l="en">LICENCES</span></h2>
+      <ul>
+        <li><h3><span data-l="tr">B Sınıfı<br>Sürücü Ehliyeti</span><span data-l="en">Class B<br>Driving Licence</span></h3></li>
+        <li><h3><span data-l="tr">A Sınıfı<br>Sürücü Ehliyeti</span><span data-l="en">Class A<br>Driving Licence</span></h3></li>
+        <li><h3><span data-l="tr">D1 Sınıfı<br>Sürücü Ehliyeti</span><span data-l="en">Class D1<br>Driving Licence</span></h3></li>
+        <li><h3><span data-l="tr">İHA P1<br>Ticari Drone Ehliyeti</span><span data-l="en">UAV P1<br>Commercial Drone Licence</span></h3><a class="view" href="sertifika-iha.pdf" target="_blank" rel="noopener" aria-label="Görüntüle / View: İHA P1 Ticari Drone Ehliyeti"><span data-l="tr">Sertifikayı görüntüle</span><span data-l="en">View certificate</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <!-- İLETİŞİM -->
