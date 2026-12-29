@@ -72,6 +72,7 @@ main{grid-area:main;padding:clamp(16px,4vw,48px) clamp(20px,6vw,88px) 72px}
 h1{font:750 clamp(2.2rem,5.5vw,4rem)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 24px;text-wrap:balance}
 h1:focus{outline:none}
 .page p{margin:0 0 1em;color:#DEDEDA}
+#s-hakkimda p{font-size:1.2rem;line-height:1.65}
 
 /* Ana sayfa */
 .index{list-style:none;margin:40px 0 0;padding:0}
@@ -100,12 +101,34 @@ h1:focus{outline:none}
 .desc{max-width:44rem;margin:24px auto 0;border-top:2px solid var(--mark);padding-top:18px}
 .desc[hidden],.desc article[hidden]{display:none}
 
+/* İletişim formu */
+#s-iletisim h1{font-size:clamp(2rem,4vw,3rem)}
+#s-iletisim h1 b{font-weight:inherit;display:block}
+.form{display:grid;max-width:34rem}
+.form label{font-weight:600;margin-bottom:8px}
+.form input:not(.trap),.form textarea{font:inherit;color:var(--text);background:#111110;border:1px solid #6B6B67;border-radius:0;padding:12px 14px;margin-bottom:22px;width:100%}
+.form textarea{resize:vertical;min-height:9em}
+.form input:focus,.form textarea:focus{outline:2px solid var(--mark);outline-offset:0;border-color:var(--mark)}
+.form button{justify-self:start;font:600 1.05rem/1 var(--body);background:var(--mark);color:#000;border:0;padding:16px 30px;cursor:pointer}
+.form button:hover{background:#fff}
+.form button:disabled{opacity:.55;cursor:default}
+.form .note{font-size:.95rem;color:var(--soft);margin:16px 0 0}
+.trap{position:absolute;left:-9999px;width:1px;height:1px}
+.result{scroll-margin-bottom:90px}
+.result p{margin:20px 0 0;max-width:34rem;border-left:4px solid var(--mark);padding-left:14px}
+
 /* Alt panel: her sayfada sabit */
 footer{grid-area:foot;position:sticky;bottom:0;z-index:5;min-height:var(--foot);background:var(--bg);border-top:1px solid var(--line);
 display:flex;align-items:center;gap:4px 32px;padding:0 28px;font-size:1rem}
 footer a{padding-block:12px;text-decoration:none;color:var(--soft)}
 footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset:.3em}
 
+@media(max-width:1180px){
+  .card{height:auto;width:min(84%,calc(clamp(250px,48dvh,500px)*1.376));top:50%;translate:0 -50%}
+  .stage{height:clamp(220px,min(48dvh,44vw),500px)}
+  .who{margin-right:24px;flex:1}
+}
+@media(max-width:1000px){.who span{display:none!important}.who b{white-space:nowrap}.logo{width:130px}}
 @media(max-width:760px){
   :root{--head:88px}
   body{grid-template:"head" var(--head) "main" 1fr "foot" auto / minmax(0,1fr)}
@@ -171,8 +194,10 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
   <!-- HAKKIMDA -->
   <section class="page" id="s-hakkimda" hidden>
     <h1 tabindex="-1"><span data-l="tr">Hakkımda</span><span data-l="en">About</span></h1>
-    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
-    <p data-l="en">This page is being prepared.</p>
+    <p data-l="tr">1999’da İstanbul’da doğdum. İstinye Üniversitesi Yönetim Bilişim Sistemleri bölümünden mezun oldum. Hâlâ İstanbul’da yaşıyorum, burada ve yakın çevrede iş yapıyorum. Uzaktan, hibrit ve taşınma gerektiren (relocation) işlere de açığım.</p>
+    <p data-l="tr">Yaklaşık 5 yıldır veri analizi ve raporlamayla uğraşıyorum. Bir yandan da yapay zekâ ile içerik üretiyor, drone çekimleri yapıyorum. Bu alanlarda eğitim alarak ilerlemeye devam ediyorum.</p>
+    <p data-l="en">I was born in Istanbul in 1999 and graduated in Management Information Systems from İstinye University. I still live in Istanbul, and I work here and in the surrounding area. I’m also open to remote, hybrid and relocation roles.</p>
+    <p data-l="en">I’ve been working in data analysis and reporting for about 5 years. Alongside that, I create content with AI and shoot drone footage, and I’m still training and improving in both.</p>
   </section>
 
   <!-- YAPTIĞIM İŞLER
@@ -218,9 +243,24 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
 
   <!-- İLETİŞİM -->
   <section class="page" id="s-iletisim" hidden>
-    <h1 tabindex="-1"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></h1>
-    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
-    <p data-l="en">This page is being prepared.</p>
+    <h1 tabindex="-1"><span data-l="tr">Bana mail gönder. <b>Tanışalım!</b></span><span data-l="en">Send me an email. <b>Let’s meet!</b></span></h1>
+    <form class="form" action="https://formsubmit.co/muratkayikco@gmail.com" method="post">
+      <label for="f-ad"><span data-l="tr">Ad Soyad</span><span data-l="en">Full name</span></label>
+      <input id="f-ad" name="name" type="text" autocomplete="name" maxlength="100" required>
+      <label for="f-mail"><span data-l="tr">Mail adresi</span><span data-l="en">Email address</span></label>
+      <input id="f-mail" name="email" type="email" autocomplete="email" maxlength="150" required>
+      <label for="f-mesaj"><span data-l="tr">Mesaj</span><span data-l="en">Message</span></label>
+      <textarea id="f-mesaj" name="message" rows="6" maxlength="5000" required></textarea>
+      <!-- Botlar için tuzak alan, ziyaretçi görmez -->
+      <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit"><span data-l="tr">Gönder</span><span data-l="en">Send</span></button>
+      <p class="note"><span data-l="tr">Mesajın FormSubmit servisi üzerinden e‑posta kutuma ulaşır.</span><span data-l="en">Your message reaches my inbox through the FormSubmit service.</span></p>
+    </form>
+    <div class="result" role="status">
+      <p data-s="busy" hidden><span data-l="tr">Gönderiliyor…</span><span data-l="en">Sending…</span></p>
+      <p data-s="ok" hidden><span data-l="tr">Mesajın gönderildi, teşekkürler! En kısa sürede dönerim.</span><span data-l="en">Your message was sent, thank you! I’ll get back to you soon.</span></p>
+      <p data-s="err" hidden><span data-l="tr">Mesaj gönderilemedi, yazdıkların duruyor. Tekrar dene ya da</span><span data-l="en">The message wasn’t sent, but your text is still here. Try again or</span> <a href="mailto:muratkayikco@gmail.com"><span data-l="tr">kendi mail uygulamanla gönder</span><span data-l="en">send it from your own email app</span></a>.</p>
+    </div>
   </section>
 </main>
 
@@ -348,6 +388,27 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
   links.forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
   addEventListener('hashchange',function(){show(true)});
   show(false);paint();
+
+  /* İletişim formu */
+  var form=document.querySelector('.form'),send=form.querySelector('button');
+  function state(v){document.querySelectorAll('.result p').forEach(function(p){p.hidden=p.dataset.s!==v});document.querySelector('.result').scrollIntoView({block:'nearest'})}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(send.disabled)return;
+    var f=form.elements,ad=f.name.value.trim(),mail=f.email.value.trim(),msg=f.message.value.trim();
+    if(!ad){f.name.value='';form.reportValidity();return}
+    if(!msg){f.message.value='';form.reportValidity();return}
+    document.querySelector('.result a').href='mailto:muratkayikco@gmail.com?subject='+encodeURIComponent('muratkayik.com: '+ad)+'&body='+encodeURIComponent(msg);
+    send.disabled=true;state('busy');
+    var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},20000);
+    fetch(form.action.replace('.co/','.co/ajax/'),{method:'POST',signal:stop.signal,
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name:ad,email:mail,message:msg,_replyto:mail,_subject:'muratkayik.com: '+ad,_template:'table',_honey:f._honey.value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status)})})
+    .then(function(){form.reset();state('ok')})
+    .catch(function(err){console.warn('Form:',err.message);state('err')})
+    .then(function(){clearTimeout(timer);send.disabled=false});
+  });
 
 })();
 </script>
