@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murat Kayık</title>
+<meta name="description" content="Murat Kayık kişisel internet sitesi">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500..800&family=Instrument+Sans:wght@400..700&display=swap">
+<script>
+/* Dil: önce ?lang=, sonra son seçim, sonra tarayıcı dili */
+(function(){
+  var q=new URLSearchParams(location.search).get('lang'),s=null;
+  try{s=localStorage.getItem('lang')}catch(e){}
+  function ok(v){return v==='tr'||v==='en'}
+  document.documentElement.lang=ok(q)?q:ok(s)?s:((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en');
+})();
+</script>
+<style>
+:root{--bg:#000;--text:#F2F2F0;--soft:#A6A6A2;--line:#2E2E2C;--mark:#FFC72C;
+--side:264px;--head:104px;--foot:60px;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Instrument Sans","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);min-height:100dvh;
+display:grid;grid-template:"side head" var(--head) "side main" 1fr "foot foot" auto / var(--side) minmax(0,1fr)}
+html[lang=tr] [data-l=en],html[lang=en] [data-l=tr]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mark);outline-offset:4px}
+
+/* Sol panel */
+.side{grid-area:side;position:sticky;top:0;height:calc(100dvh - var(--foot));border-right:1px solid var(--line);
+display:flex;flex-direction:column;justify-content:space-between;padding:40px 0 28px;background:var(--bg);overflow-y:auto}
+.side a{display:block;padding:14px 24px 14px 28px;border-left:4px solid transparent;color:var(--soft);text-decoration:none;font:550 1.1rem/1.3 var(--display)}
+.side a:hover{color:var(--text)}
+.side a[aria-current]{color:var(--text);border-color:var(--mark)}
+.side a:focus-visible{outline-offset:-3px}
+.lang{display:flex;gap:4px;padding-left:22px}
+.lang button{font:600 .95rem/1 var(--body);color:var(--soft);background:none;border:0;padding:12px 10px;cursor:pointer}
+.lang button:hover{color:var(--text)}
+.lang button[aria-pressed=true]{color:var(--text);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:.4em}
+
+/* Üst alan: sağda logo boşluğu */
+.head{grid-area:head;display:flex;align-items:center;justify-content:flex-end;padding:20px clamp(20px,4vw,48px)}
+.logo{width:180px;height:64px;display:flex;align-items:center;justify-content:flex-end;background:#000}
+.logo img{max-width:100%;max-height:100%;display:block}
+.menu{display:none}
+
+/* Sayfalar */
+main{grid-area:main;padding:clamp(16px,4vw,48px) clamp(20px,6vw,88px) 72px}
+.page{max-width:44rem}
+.page[hidden]{display:none}
+h1{font:750 clamp(2.2rem,5.5vw,4rem)/1.05 var(--display);letter-spacing:-.03em;margin:0 0 24px;text-wrap:balance}
+h1:focus{outline:none}
+.page p{margin:0 0 1em;color:var(--soft)}
+
+/* Alt panel: her sayfada sabit */
+footer{grid-area:foot;position:sticky;bottom:0;z-index:5;min-height:var(--foot);background:var(--bg);border-top:1px solid var(--line);
+display:flex;align-items:center;gap:4px 32px;padding:0 28px;font-size:1rem}
+footer a{padding-block:12px;text-decoration:none;color:var(--soft)}
+footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset:.3em}
+
+@media(max-width:760px){
+  :root{--head:88px}
+  body{grid-template:"head" var(--head) "main" 1fr "foot" auto / minmax(0,1fr)}
+  .head{justify-content:space-between;position:sticky;top:0;z-index:4;background:var(--bg)}
+  .logo{width:140px;height:52px}
+  .menu{display:block;font:600 1rem/1 var(--body);color:var(--text);background:none;border:1px solid #6B6B67;padding:13px 16px;cursor:pointer}
+  .side{position:fixed;z-index:4;top:var(--head);bottom:var(--foot);left:0;width:min(280px,82vw);height:auto;padding-top:16px;border-top:1px solid var(--line);visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+  .open .side{visibility:visible;transform:none}
+  footer{padding-inline:20px;gap:0 20px;font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="panel"><span data-l="tr">Menü</span><span data-l="en">Menu</span></button>
+  <!-- LOGO: depoya logo.png adıyla yükle, burada kendiliğinden görünür -->
+  <div class="logo"><img src="logo.png" alt="Murat Kayık" onerror="this.remove()"></div>
+</header>
+
+<div class="side" id="panel">
+  <nav aria-label="Sayfalar / Pages">
+    <a href="#hakkimda"><span data-l="tr">Hakkımda</span><span data-l="en">About</span></a>
+    <a href="#isler"><span data-l="tr">Yaptığım İşler</span><span data-l="en">My Work</span></a>
+    <a href="#sertifikalar"><span data-l="tr">Sertifikalar ve Belgeler</span><span data-l="en">Certificates and Documents</span></a>
+    <a href="#iletisim"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" data-set="tr" lang="tr" aria-label="Türkçe">TR</button>
+    <button type="button" data-set="en" lang="en" aria-label="English">EN</button>
+  </div>
+</div>
+
+<main>
+  <!-- HAKKIMDA -->
+  <section class="page" id="s-hakkimda">
+    <h1 tabindex="-1"><span data-l="tr">Hakkımda</span><span data-l="en">About</span></h1>
+    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
+    <p data-l="en">This page is being prepared.</p>
+  </section>
+
+  <!-- YAPTIĞIM İŞLER -->
+  <section class="page" id="s-isler" hidden>
+    <h1 tabindex="-1"><span data-l="tr">Yaptığım İşler</span><span data-l="en">My Work</span></h1>
+    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
+    <p data-l="en">This page is being prepared.</p>
+  </section>
+
+  <!-- SERTİFİKALAR VE BELGELER -->
+  <section class="page" id="s-sertifikalar" hidden>
+    <h1 tabindex="-1"><span data-l="tr">Sertifikalar ve Belgeler</span><span data-l="en">Certificates and Documents</span></h1>
+    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
+    <p data-l="en">This page is being prepared.</p>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section class="page" id="s-iletisim" hidden>
+    <h1 tabindex="-1"><span data-l="tr">İletişim</span><span data-l="en">Contact</span></h1>
+    <p data-l="tr">Bu sayfanın içeriği hazırlanıyor.</p>
+    <p data-l="en">This page is being prepared.</p>
+  </section>
+</main>
+
+<footer>
+  <span>©2027 Murat Kayık</span>
+  <a href="https://github.com/Muratkayikco" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://www.linkedin.com/in/muratkayik" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,body=document.body;
+  var links=document.querySelectorAll('.side nav a'),pages=document.querySelectorAll('.page');
+  var langs=document.querySelectorAll('[data-set]'),menu=document.querySelector('.menu');
+  function setMenu(on){body.classList.toggle('open',on);menu.setAttribute('aria-expanded',on)}
+  function title(){
+    var a=document.querySelector('.side a[aria-current] [data-l='+root.lang+']');
+    document.title=(a?a.textContent+' | ':'')+'Murat Kayık';
+  }
+  function show(focus){
+    var id=location.hash.slice(1);
+    if(!document.getElementById('s-'+id))id='hakkimda';
+    pages.forEach(function(p){p.hidden=p.id!=='s-'+id});
+    links.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    setMenu(false);title();
+    if(focus){scrollTo(0,0);document.querySelector('#s-'+id+' h1').focus({preventScroll:true})}
+  }
+  function paint(){
+    langs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===root.lang)});title();
+  }
+  langs.forEach(function(b){b.addEventListener('click',function(){
+    root.lang=b.dataset.set;
+    try{localStorage.setItem('lang',root.lang)}catch(e){}
+    try{var u=new URL(location.href);u.searchParams.set('lang',root.lang);history.replaceState(null,'',u)}catch(e){}
+    paint();
+  })});
+  menu.addEventListener('click',function(){setMenu(!body.classList.contains('open'))});
+  document.querySelector('main').addEventListener('click',function(){setMenu(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&body.classList.contains('open')){setMenu(false);menu.focus()}});
+  links.forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  addEventListener('hashchange',function(){show(true)});
+  show(false);paint();
+})();
+</script>
+</body>
+</html>
