@@ -138,6 +138,17 @@ h1:focus{outline:none}
 .result{scroll-margin-bottom:90px}
 .result p{margin:20px 0 0;max-width:34rem;background:#171716;border-radius:20px;padding:16px 20px}
 
+/* Mesleki beceriler */
+#s-hakkimda{max-width:56rem}
+#s-hakkimda p{max-width:44rem}
+#s-hakkimda h2{font:700 clamp(1.6rem,3vw,2.2rem)/1.15 var(--display);letter-spacing:-.02em;margin:48px 0 20px}
+.skills{margin:0;background:#fff;color:#000;border-radius:32px;padding:clamp(12px,1.6vw,20px) clamp(24px,3.4vw,44px)}
+.skills div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 32px;padding:22px 0}
+.skills div+div{border-top:1px solid #D9D9D6}
+.skills dt{font:700 1.15rem/1.4 var(--display)}
+.skills dd{margin:0;font-size:1.08rem;line-height:1.55}
+@media(max-width:700px){.skills div{grid-template-columns:1fr}}
+
 /* Sertifikalar ve ehliyetler */
 #s-sertifikalar{max-width:none}
 #s-sertifikalar h1{font-size:clamp(2.1rem,4vw,3.4rem)}
@@ -251,6 +262,13 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
     <p data-l="tr">Yaklaşık 5 yıldır veri analizi ve raporlamayla uğraşıyorum. Bir yandan da yapay zekâ ile içerik üretiyor, drone çekimleri yapıyorum. Bu alanlarda eğitim alarak ilerlemeye devam ediyorum.</p>
     <p data-l="en">I was born in Istanbul in 1999 and graduated in Management Information Systems from İstinye University. I still live in Istanbul, and I work here and in the surrounding area. I’m also open to remote, hybrid and relocation roles.</p>
     <p data-l="en">I’ve been working in data analysis and reporting for about 5 years. Alongside that, I create content with AI and shoot drone footage, and I’m still training and improving in both.</p>
+    <h2><span data-l="tr">Mesleki Beceriler</span><span data-l="en">Professional Skills</span></h2>
+    <!-- Yeni satır eklemek için bir <div>...</div> bloğunu kopyala -->
+    <dl class="skills">
+      <div><dt><span data-l="tr">Diller</span><span data-l="en">Languages</span></dt><dd><span data-l="tr">İngilizce (İleri Seviye), Almanca (Başlangıç)</span><span data-l="en">English (Advanced), German (Beginner)</span></dd></div>
+      <div><dt><span data-l="tr">İş Zekâsı ve Görselleştirme</span><span data-l="en">Business Intelligence and Visualization</span></dt><dd><span data-l="tr">MS Power BI, DAX, SSRS, Report Builder, Qlik Sense, Tableau, Qualtrics, MS Office programları ve Access</span><span data-l="en">MS Power BI, DAX, SSRS, Report Builder, Qlik Sense, Tableau, Qualtrics, MS Office and Access</span></dd></div>
+      <div><dt><span data-l="tr">Veri ve Modelleme</span><span data-l="en">Data and Modeling</span></dt><dd><span data-l="tr">MS SQL Server, SSMS, T-SQL, SSAS (Tabular Model), SSIS, Veri Ambarı (Data Warehouse), Visual Studio</span><span data-l="en">MS SQL Server, SSMS, T-SQL, SSAS (Tabular Model), SSIS, Data Warehouse, Visual Studio</span></dd></div>
+    </dl>
   </section>
 
   <!-- YAPTIĞIM İŞLER
