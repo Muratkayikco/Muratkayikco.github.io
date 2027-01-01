@@ -107,9 +107,19 @@ h1:focus{outline:none}
 .desc p:last-child{margin-bottom:0}
 .live{margin-top:32px;padding-top:28px;border-top:1px solid #3A3A38}
 .live h4{font:700 1.35rem/1.25 var(--display);margin:0 0 12px}
-.report{container-type:inline-size;margin-top:22px;border-radius:22px;overflow:hidden;background:#F7F7F7}
+.report{container-type:inline-size;margin-top:18px;border-radius:22px;overflow:hidden;background:#F7F7F7}
 .report iframe{display:block;width:100%;height:calc(91cqw + 76px);border:0}
 .live .src{font-size:.98rem;color:var(--soft);margin:14px 0 6px}
+.live .tip{font:700 1.12rem/1.45 var(--display);letter-spacing:.015em;margin:20px 0 0;max-width:none;color:var(--mark);text-wrap:balance}
+@supports (-webkit-background-clip:text) or (background-clip:text){.live .tip{background:var(--fill);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.notes{margin:0;padding:0 0 0 1.2em;max-width:48rem;color:#DEDEDA}
+.notes li{padding-left:6px}
+.notes li+li{margin-top:12px}
+.notes li::marker{color:var(--mark)}
+.photos.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+.two figure{margin:0}
+.two .photo{aspect-ratio:1.805}
+.two figcaption{font-size:.98rem;line-height:1.45;color:var(--soft);margin-top:12px}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#262624;color:var(--soft);font-size:.95rem;text-align:center;text-decoration:none}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -172,7 +182,7 @@ h1:focus{outline:none}
 .lic .view:hover{background:#000;color:#fff}
 .lic :focus-visible{outline-color:#000}
 @media(max-width:1180px){.lic ul{grid-template-columns:repeat(2,minmax(0,1fr))}.lic h3{font-size:1.6rem}}
-@media(max-width:600px){.photos{grid-template-columns:1fr}}
+@media(max-width:600px){.photos,.photos.two{grid-template-columns:1fr}}
 @media(max-width:480px){.lic ul{grid-template-columns:1fr;gap:24px}}
 
 .card[data-id=raporlama]{background:var(--fill)}
@@ -301,20 +311,32 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
         <p data-l="en">I bring data from different sources together, clean it up and turn it into reports that teams can use when making decisions. I’ve worked on every step, from pulling the data at its source to building the Power BI dashboard.</p>
         <p data-l="en">At MLP Care I worked with data from more than 40 hospitals and prepared reports for over 15 business units, including operations, finance, quality and guest experience. At Koç University I moved manually prepared reports to Power BI.</p>
         <p data-l="en"><b>Tools I use:</b> Power BI, SQL Server, SSIS, SSAS Tabular and SSRS</p>
-        <!-- Canlı Power BI raporu: linki değiştirmek için aşağıdaki iki adresi güncelle -->
+        <!-- Power BI raporu: linki değiştirmek için aşağıdaki iki adresi güncelle -->
         <div class="live">
           <h4><span data-l="tr">AdventureWorks Satış Performansı</span><span data-l="en">AdventureWorks Sales Performance</span></h4>
-          <p data-l="tr">SQL Server’daki veri ambarı üzerine bir tabular model kurdum, 15 DAX ölçüsüyle bu yönetici özetini hazırladım. 2013’te satışlar bir önceki yılın neredeyse üç katına çıkmış, ama gelirin %94’ü tek bir kategoriden, bisikletlerden geliyor.</p>
-          <p data-l="en">I built a tabular model on a SQL Server data warehouse and prepared this executive summary with 15 DAX measures. Sales in 2013 almost tripled compared with the previous year, but 94% of the revenue comes from a single category: bikes.</p>
+          <p><span data-l="tr">SQL Server’daki veri ambarı üzerine bir tabular model kurdum, 15 DAX ölçüsüyle bu yönetici özetini hazırladım. Veriler Microsoft’un örnek verisidir.</span><span data-l="en">I built a tabular model on a SQL Server data warehouse and prepared this executive summary with 15 DAX measures. The data is Microsoft’s sample data.</span></p>
+          <p class="tip"><span data-l="tr">BU RAPOR ETKİLEŞİMLİDİR. FİLTRELERİ VE GRAFİKLERİ KULLANARAK RAPORLA İSTEDİĞİN GİBİ OYNAYABİLİRSİN.</span><span data-l="en">THIS REPORT IS INTERACTIVE. USE THE FILTERS AND CHARTS TO EXPLORE IT HOWEVER YOU LIKE.</span></p>
           <div class="report"><iframe title="AdventureWorks Power BI raporu / report" src="https://app.powerbi.com/view?r=eyJrIjoiZTZjOWI1OGEtYmU1MS00NjgxLWE4ODctZmJkMDE5YjM2NDAyIiwidCI6IjA0OGY2Yjk5LTMzOTMtNDdjZi04MjU3LWVmMGU0YWFlZjAwNyJ9" loading="lazy" allowfullscreen></iframe></div>
-          <p class="src"><span data-l="tr">Canlı rapordur, yılı değiştirip grafiklere tıklayabilirsin. Microsoft’un örnek verisiyle hazırlandı.</span><span data-l="en">This report is live: change the year or click the charts. It uses Microsoft’s sample data.</span></p>
+          <p class="src"><span data-l="tr">Bu raporu, SSAS Tabular modele canlı bağlantıyla hazırladım. Burada Import moduyla yayınlanıyor, çünkü Power BI canlı bağlantılı raporların herkese açık paylaşılmasına izin vermiyor.</span><span data-l="en">I built this report with a live connection to an SSAS Tabular model. Here it runs in Import mode, because Power BI doesn’t allow reports with a live connection to be shared publicly.</span></p>
           <a class="view" href="https://app.powerbi.com/view?r=eyJrIjoiZTZjOWI1OGEtYmU1MS00NjgxLWE4ODctZmJkMDE5YjM2NDAyIiwidCI6IjA0OGY2Yjk5LTMzOTMtNDdjZi04MjU3LWVmMGU0YWFlZjAwNyJ9" target="_blank" rel="noopener"><span data-l="tr">Raporu tam ekran aç</span><span data-l="en">Open full screen</span></a>
         </div>
-        <!-- Fotoğraflar: depoya raporlama-1.jpg, raporlama-2.jpg, raporlama-3.jpg adıyla yükle -->
-        <div class="photos">
-          <a class="photo" href="raporlama-1.jpg" target="_blank" rel="noopener"><img src="raporlama-1.jpg" alt="Raporlama örneği 1 / Reporting example 1" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
-          <a class="photo" href="raporlama-2.jpg" target="_blank" rel="noopener"><img src="raporlama-2.jpg" alt="Raporlama örneği 2 / Reporting example 2" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
-          <a class="photo" href="raporlama-3.jpg" target="_blank" rel="noopener"><img src="raporlama-3.jpg" alt="Raporlama örneği 3 / Reporting example 3" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
+        <div class="live">
+          <h4><span data-l="tr">Rapor hakkında analiz ve çıkarımlar</span><span data-l="en">Analysis and takeaways</span></h4>
+          <!-- Yeni çıkarım eklemek için bir <li> satırını kopyala -->
+          <ul class="notes">
+            <li><span data-l="tr">Satışlar 2012’de %17 düşmüş, 2013’te ise neredeyse üç katına çıkmış.</span><span data-l="en">Sales fell by 17% in 2012, then almost tripled in 2013.</span></li>
+            <li><span data-l="tr">2013 gelirinin %94’ü bisikletlerden geliyor. Tek kategoriye bu kadar bağlı olmak bir risk.</span><span data-l="en">Bikes bring in 94% of 2013 revenue. Depending this much on one category is a risk.</span></li>
+            <li><span data-l="tr">Aksesuarlar gelirin yalnızca %4’ü, ama kâr marjı %63 ile genel ortalamanın (%41) çok üstünde. 2013’teki her 10 müşteriden 8’i aksesuar almış.</span><span data-l="en">Accessories are only 4% of revenue, but their 63% margin is well above the 41% average. In 2013, 8 out of 10 customers bought one.</span></li>
+            <li><span data-l="tr">2013 satışlarının %60’ı iki ülkeden geliyor: ABD ve Avustralya.</span><span data-l="en">Two countries, the US and Australia, make up 60% of 2013 sales.</span></li>
+            <li><span data-l="tr">2013’te en zayıf ay şubat, en güçlü ay aralık. Aralık satışı ocağın iki katından fazla.</span><span data-l="en">In 2013 February was the weakest month and December the strongest, with more than twice January’s sales.</span></li>
+          </ul>
+        </div>
+        <div class="live">
+          <h4><span data-l="tr">Örnekler</span><span data-l="en">Examples</span></h4>
+          <div class="photos two">
+          <figure><a class="photo" href="raporlama-model.png" target="_blank" rel="noopener"><img src="raporlama-model.png" alt="Tabular model diyagramı / Tabular model diagram" loading="lazy"></a><figcaption><span data-l="tr">Tabular modelin diyagramı: satış tablosu ve ona bağlı boyut tabloları</span><span data-l="en">The tabular model diagram: the sales table and its dimension tables</span></figcaption></figure>
+          <figure><a class="photo" href="raporlama-olculer.png" target="_blank" rel="noopener"><img src="raporlama-olculer.png" alt="Visual Studio DAX ölçüleri / DAX measures in Visual Studio" loading="lazy"></a><figcaption><span data-l="tr">Visual Studio’da satış tablosu ve altında DAX ölçüleri</span><span data-l="en">The sales table in Visual Studio, with the DAX measures below it</span></figcaption></figure>
+          </div>
         </div>
       </article>
       <!-- Yapay Zekâ ile İçerik Üretimi açıklaması -->
