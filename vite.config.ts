@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => {
     /* public/logo.png yüklenince sağ üstte kendiliğinden görünür */
     define: { __HAS_LOGO__: existsSync('public/logo.png') },
     publicDir: preview ? false : 'public',
-    build: { outDir: preview ? 'onizleme' : 'dist', emptyOutDir: true, modulePreload: { polyfill: false } },
+    build: { outDir: preview ? 'onizleme' : 'dist', emptyOutDir: true, modulePreload: { polyfill: false },
+      /* Önizleme tek dosya olduğu için sonradan yüklenen parçalar da içine konur */
+      ...(preview && { rolldownOptions: { output: { codeSplitting: false } } }) },
   }
 })

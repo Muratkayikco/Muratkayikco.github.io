@@ -57,7 +57,7 @@ Proje, alanının altındaki "Projeler" bölümünde çıkar ve kendi sayfası o
 | CV'ler, sertifikalar, resimler | `public` (aynı adla yüklersen eskisinin yerine geçer) |
 | Logo | `public/logo.png` adıyla yükle, sağ üstte çıkar |
 | Renkler ve değişme süresi | `src/lib/accent.ts` |
-| Hareketli arka plan | `src/components/ui/DotField.tsx` |
+| Arka planlar, sıraları ve süreleri | `src/components/ui/Backdrop.tsx` |
 
 `public/CNAME` dosyasına dokunma, site adresi ona bağlı.
 
