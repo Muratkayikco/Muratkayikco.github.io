@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-xs: 481px;
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 701px;
+  --breakpoint-nav: 761px;
+  --breakpoint-lg: 1001px;
+  --breakpoint-xl: 1181px;
+
+  --color-text: #f2f2f0;
+  --color-body: #dededa;
+  --color-soft: #a6a6a2;
+  --color-line: #2e2e2c;
+  --color-edge: #6b6b67;
+  --color-panel: #171716;
+  --color-mark: var(--mark);
+
+  --font-display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', sans-serif;
+}
+
+/* Renk geçişi: lib/accent.ts bu değerleri değiştirir, --fill zeminleri soldan sağa süpürür */
+:root {
+  --mark: #ff8a1f;
+  --sweep: 0%;
+  --from: #ff8a1f;
+  --to: #ff8a1f;
+  --from2: #b79cff;
+  --to2: #b79cff;
+  --from3: #2fd3c0;
+  --to3: #2fd3c0;
+  --fill: linear-gradient(100deg, var(--to) calc(var(--sweep) - 18%), var(--from) var(--sweep));
+  --fill2: linear-gradient(100deg, var(--to2) calc(var(--sweep) - 18%), var(--from2) var(--sweep));
+  --fill3: linear-gradient(100deg, var(--to3) calc(var(--sweep) - 18%), var(--from3) var(--sweep));
+}
+
+@layer base {
+  body {
+    @apply bg-black font-body text-[1.0625rem]/[1.65] text-text;
+  }
+  :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 4px;
+  }
+  h1:focus {
+    outline: none;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility fill-1 {
+  background-image: var(--fill);
+}
+@utility fill-2 {
+  background-image: var(--fill2);
+}
+@utility fill-3 {
+  background-image: var(--fill3);
+}
