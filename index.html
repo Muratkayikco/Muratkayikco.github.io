@@ -101,10 +101,15 @@ h1:focus{outline:none}
 .ctl svg{width:20px;height:20px}
 .hint{text-align:center;font-size:.98rem;margin:10px 0 0!important}
 .open-desc .hint{display:none}
-.desc{max-width:60rem;margin:28px auto 0;background:#171716;border-radius:32px;padding:clamp(24px,3.4vw,44px);scroll-margin:100px 0 84px}
+.desc{max-width:72rem;margin:28px auto 0;background:#171716;border-radius:32px;padding:clamp(24px,3.4vw,44px);scroll-margin:100px 0 84px}
 .desc h3{font:700 clamp(1.4rem,2.4vw,1.9rem)/1.2 var(--display);letter-spacing:-.015em;margin:0 0 16px}
 .desc p{max-width:46rem}
 .desc p:last-child{margin-bottom:0}
+.live{margin-top:32px;padding-top:28px;border-top:1px solid #3A3A38}
+.live h4{font:700 1.35rem/1.25 var(--display);margin:0 0 12px}
+.report{container-type:inline-size;margin-top:22px;border-radius:22px;overflow:hidden;background:#F7F7F7}
+.report iframe{display:block;width:100%;height:calc(91cqw + 76px);border:0}
+.live .src{font-size:.98rem;color:var(--soft);margin:14px 0 6px}
 .photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
 .photo{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#262624;color:var(--soft);font-size:.95rem;text-align:center;text-decoration:none}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -296,6 +301,15 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
         <p data-l="en">I bring data from different sources together, clean it up and turn it into reports that teams can use when making decisions. I’ve worked on every step, from pulling the data at its source to building the Power BI dashboard.</p>
         <p data-l="en">At MLP Care I worked with data from more than 40 hospitals and prepared reports for over 15 business units, including operations, finance, quality and guest experience. At Koç University I moved manually prepared reports to Power BI.</p>
         <p data-l="en"><b>Tools I use:</b> Power BI, SQL Server, SSIS, SSAS Tabular and SSRS</p>
+        <!-- Canlı Power BI raporu: linki değiştirmek için aşağıdaki iki adresi güncelle -->
+        <div class="live">
+          <h4><span data-l="tr">AdventureWorks Satış Performansı</span><span data-l="en">AdventureWorks Sales Performance</span></h4>
+          <p data-l="tr">SQL Server’daki veri ambarı üzerine bir tabular model kurdum, 15 DAX ölçüsüyle bu yönetici özetini hazırladım. 2013’te satışlar bir önceki yılın neredeyse üç katına çıkmış, ama gelirin %94’ü tek bir kategoriden, bisikletlerden geliyor.</p>
+          <p data-l="en">I built a tabular model on a SQL Server data warehouse and prepared this executive summary with 15 DAX measures. Sales in 2013 almost tripled compared with the previous year, but 94% of the revenue comes from a single category: bikes.</p>
+          <div class="report"><iframe title="AdventureWorks Power BI raporu / report" src="https://app.powerbi.com/view?r=eyJrIjoiZTZjOWI1OGEtYmU1MS00NjgxLWE4ODctZmJkMDE5YjM2NDAyIiwidCI6IjA0OGY2Yjk5LTMzOTMtNDdjZi04MjU3LWVmMGU0YWFlZjAwNyJ9" loading="lazy" allowfullscreen></iframe></div>
+          <p class="src"><span data-l="tr">Canlı rapordur, yılı değiştirip grafiklere tıklayabilirsin. Microsoft’un örnek verisiyle hazırlandı.</span><span data-l="en">This report is live: change the year or click the charts. It uses Microsoft’s sample data.</span></p>
+          <a class="view" href="https://app.powerbi.com/view?r=eyJrIjoiZTZjOWI1OGEtYmU1MS00NjgxLWE4ODctZmJkMDE5YjM2NDAyIiwidCI6IjA0OGY2Yjk5LTMzOTMtNDdjZi04MjU3LWVmMGU0YWFlZjAwNyJ9" target="_blank" rel="noopener"><span data-l="tr">Raporu tam ekran aç</span><span data-l="en">Open full screen</span></a>
+        </div>
         <!-- Fotoğraflar: depoya raporlama-1.jpg, raporlama-2.jpg, raporlama-3.jpg adıyla yükle -->
         <div class="photos">
           <a class="photo" href="raporlama-1.jpg" target="_blank" rel="noopener"><img src="raporlama-1.jpg" alt="Raporlama örneği 1 / Reporting example 1" onerror="var a=this.parentNode;a.removeAttribute('href');a.classList.add('empty');this.remove()"><span data-l="tr">Görsel yakında</span><span data-l="en">Image coming soon</span></a>
