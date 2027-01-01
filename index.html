@@ -500,12 +500,34 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
     name.textContent=cards[cur].dataset[root.lang];
     cards.forEach(function(c){c.setAttribute('aria-label',c.dataset[root.lang])});
   }
+  /* Ziyaretçi sayacı (GoatCounter, çerezsiz). Kendi ziyaretini saydırmamak için siteyi ?sayma=0 ile aç, geri almak için ?sayma=1 */
+  var sayma=false,bekle,sonYol='';
+  try{
+    var sq=new URLSearchParams(location.search).get('sayma');
+    if(sq==='0')localStorage.setItem('sayma','0');if(sq==='1')localStorage.removeItem('sayma');
+    sayma=localStorage.getItem('sayma')==='0';
+  }catch(e){}
+  function gonder(v){if(!sayma&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count(v)}
+  function say(h){
+    clearTimeout(bekle);
+    bekle=setTimeout(function(){
+      var yol='/'+(h==='#anasayfa'?'':h.slice(1));
+      if(yol===sonYol||!window.goatcounter||!window.goatcounter.count)return;
+      sonYol=yol;gonder({path:yol,title:document.title});
+    },1000);
+  }
+  addEventListener('load',function(){if(!sonYol)mark()});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var u=a.getAttribute('href'),ad=/CV_(TR|EN)\.pdf$/.test(u)?'cv-indirme-'+RegExp.$1.toLowerCase():a.classList.contains('view')&&/powerbi/.test(u)?'rapor-tam-ekran':'';
+    if(ad)gonder({path:ad,title:ad,event:true});
+  });
   function mark(){
     var h='#'+route+(route==='isler'&&picked?'/'+cards[cur].dataset.id:'');
     links.forEach(function(a){
       if(a.getAttribute('href')===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
-    title();
+    title();say(h);
   }
   function show(focus){
     var part=location.hash.slice(1).split('/'),old=route;
@@ -671,5 +693,7 @@ footer a:hover{color:var(--text);text-decoration:underline;text-underline-offset
 
 })();
 </script>
+<script>window.goatcounter={no_onload:true}</script>
+<script data-goatcounter="https://muratkayik.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
